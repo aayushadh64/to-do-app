@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskr — Get things done</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="bg-shape s1"></div>
+  <div class="bg-shape s2"></div>
+
+  <div id="app">
+    <header>
+      <div class="logo">Taskr<span class="dot">.</span></div>
+      <button id="dark-toggle" aria-label="Toggle dark mode">
+        <span class="toggle-icon">◐</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <h1 id="greeting">Good morning<span class="comma">,</span></h1>
+      <p class="sub" id="date-display"></p>
+    </section>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-num" id="s-total">0</span>
+        <span class="stat-label">Tasks</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="s-done">0</span>
+        <span class="stat-label">Done</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="s-overdue">0</span>
+        <span class="stat-label">Overdue</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="prog-fill"></div>
+        </div>
+        <span class="prog-pct" id="prog-pct">0%</span>
+      </div>
+    </div>
+
+    <div class="add-panel">
+      <div class="add-row">
+        <input id="task-input" type="text" placeholder="What needs to be done?" autocomplete="off">
+        <button class="add-btn" id="add-btn">＋ Add</button>
+      </div>
+      <div class="add-meta">
+        <select id="cat-sel">
+          <option value="other">📌 Category</option>
+          <option value="work">💼 Work</option>
+          <option value="study">📚 Study</option>
+          <option value="personal">🌱 Personal</option>
+          <option value="health">❤️ Health</option>
+        </select>
+        <input id="due-input" type="date" title="Due date">
+        <div class="prio-group">
+          <button class="pbtn" data-prio="high">High</button>
+          <button class="pbtn" data-prio="med">Med</button>
+          <button class="pbtn" data-prio="low">Low</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="Search…" autocomplete="off">
+      <div class="filters">
+        <button class="fbtn active" data-filter="all">All</button>
+        <button class="fbtn" data-filter="pending">Pending</button>
+        <button class="fbtn" data-filter="done">Done</button>
+      </div>
+      <select id="sort-sel">
+        <option value="date">Newest</option>
+        <option value="priority">Priority</option>
+        <option value="due">Due date</option>
+      </select>
+    </div>
+
+    <div class="cat-strip" id="cat-strip"></div>
+
+    <main id="task-list"></main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
